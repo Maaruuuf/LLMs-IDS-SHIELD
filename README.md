@@ -21,100 +21,6 @@ This project implements a **Security RAG (Retrieval-Augmented Generation)** pipe
 
 ---
 
-##  System Architecture
-
-```
-
-Network Traffic
-↓
-ML IDS Model (XGBoost)
-↓
-Prediction + Confidence
-↓
-Incident Packet Generation
-↓
-Semantic Embedding (BGE)
-↓
-Pinecone Retrieval
-├── Global Search
-└── Filtered Search (by attack)
-↓
-Merge + Deduplication
-↓
-Reranking (Cross-Encoder)
-↓
-Mitigation Retrieval (MITRE + NIST)
-↓
-LLM Reasoning (Groq LLaMA)
-↓
-SOC Incident Report
-
-```
-
----
-
-## 📂 Project Structure
-
-```
-LLM-IDS-SHIELD/
-│
-├── cicids2017/
-│   ├── results/
-│   ├── datapreprocessing.ipynb
-│   ├── model_training.ipynb
-│   
-│
-├── cicids2017_results_evaluation/
-│
-├── iotid20/
-│   ├── results/
-│   ├── embedding.ipynb
-│   ├── model_training.ipynb
-│
-├── iotid20_results_evaluation/
-│       
-│
-├── unswnb15/
-│   ├── results/
-│   ├── datapreprocessing.ipynb
-│   ├── model_training.ipynb
-│
-├── unswnb15_results_evaluation/
-│       
-│
-├── datasets/
-│   ├── cicids2017/
-│   ├── iotid20/
-│   └── unswnb15/
-│
-├── Graphs/
-│   ├── embedding_visualization/
-│   ├── sample_llm_outputs/
-│   ├── shap_analysis/
-│   └── visualizations/
-│
-├── metadata/
-│   └── cicids17_features.md
-│
-├── methodology/
-│   └── architecture.png
-│
-├── mitigation_embedding/
-│   └── mitigation_embedding_all.ipynb
-│
-├── rag_llm_pipeline/
-│   └── retrieve.ipynb
-│
-├── synthetic_data/
-│
-├── .env
-├── .gitignore
-├── README.md
-└── requirements.txt
-
-```
-
----
 
 ## Datasets Used
 
@@ -168,36 +74,6 @@ LLM-IDS-SHIELD/
 
 ---
 
-## Retrieval Strategy
-
-### Confidence-Aware Retrieval
-
-| Confidence | Strategy |
-|----------|---------|
-| High (≥ 0.8) | Filtered + Global |
-| Medium (0.5–0.8) | Global + Filtered |
-| Low (< 0.5) | Global only |
-
----
-
-### Retrieval Pipeline
-
-```
-
-Embedding
-↓
-Global Search
-↓
-Filtered Search (attack-aware)
-↓
-Merge + Deduplicate
-↓
-Rerank (Cross-Encoder)
-
-```
-
----
-
 ## LLM Reasoning
 
 - Model: **Groq LLaMA-3.3-70B**
@@ -229,8 +105,6 @@ Recommended Mitigations:
 
    * Explanation: ...
    * Implementation: ...
-
-Severity: High
 
 ````
 
